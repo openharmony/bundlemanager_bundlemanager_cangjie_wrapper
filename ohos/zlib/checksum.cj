@@ -17,6 +17,7 @@
 
 package ohos.zlib
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.AsyncCallback
 import ohos.labels.APILevel
 
@@ -66,9 +67,9 @@ public class Checksum {
     public func crc32(crc: UInt64, buf: ArrayBuffer, callback: AsyncCallback<UInt64>): Unit {
         spawn {
             var errCode: Int32 = 0
-            let vp = unsafe { acquireArrayRawData(buf) }
+            let vp = unsafe { acquireArrayRawData(buf.getRawData()) }
             let ret = unsafe {
-                FfiBundleManagerChecksumCrc32(checksumImpl.id, crc, vp.pointer, UInt64(buf.size), inout errCode)
+                FfiBundleManagerChecksumCrc32(checksumImpl.id, crc, vp.pointer, UInt64(buf.byteLength), inout errCode)
             }
             unsafe { releaseArrayRawData(vp) }
             callback(Option.None, ret)
