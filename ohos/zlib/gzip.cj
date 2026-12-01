@@ -17,6 +17,7 @@
 
 package ohos.zlib
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.{AsyncCallback, BusinessException, getUniversalErrorMsg}
 import ohos.ffi.SUCCESS_CODE
 import ohos.labels.APILevel
@@ -190,12 +191,12 @@ public class GZip {
     ]
     public func gzwrite(buf: ArrayBuffer, len: Int64, callback: AsyncCallback<Int64>): Unit {
         spawn {
-            if (len > buf.size || len < 0) {
+            if (len > buf.byteLength || len < 0) {
                 invokeAsyncCallbackParamError(callback, "gzwrite")
                 return
             }
             var errCode: Int32 = 0
-            let vp = unsafe { acquireArrayRawData(buf) }
+            let vp = unsafe { acquireArrayRawData(buf.getRawData()) }
             let ret = unsafe { FfiBundleManagerGZipWrite(gzipImpl.id, vp.pointer, len, inout errCode) }
             unsafe { releaseArrayRawData(vp) }
             invokeAsyncCallbackData(callback, errCode, ret, "gzwrite")
@@ -218,8 +219,8 @@ public class GZip {
     public func gzread(buf: ArrayBuffer, callback: AsyncCallback<Int64>): Unit {
         spawn {
             var errCode: Int32 = 0
-            let vp = unsafe { acquireArrayRawData(buf) }
-            let ret = unsafe { FfiBundleManagerGZipRead(gzipImpl.id, vp.pointer, buf.size, inout errCode) }
+            let vp = unsafe { acquireArrayRawData(buf.getRawData()) }
+            let ret = unsafe { FfiBundleManagerGZipRead(gzipImpl.id, vp.pointer, buf.byteLength, inout errCode) }
             unsafe { releaseArrayRawData(vp) }
             invokeAsyncCallbackData(callback, errCode, ret, "gzread")
         }
@@ -267,8 +268,8 @@ public class GZip {
     public func gzgets(buf: ArrayBuffer, callback: AsyncCallback<String>): Unit {
         spawn {
             var errCode: Int32 = 0
-            let vp = unsafe { acquireArrayRawData(buf) }
-            let cStr = unsafe { FfiBundleManagerGZipGets(gzipImpl.id, vp.pointer, buf.size, inout errCode) }
+            let vp = unsafe { acquireArrayRawData(buf.getRawData()) }
+            let cStr = unsafe { FfiBundleManagerGZipGets(gzipImpl.id, vp.pointer, buf.byteLength, inout errCode) }
             unsafe { releaseArrayRawData(vp) }
             if (errCode != SUCCESS_CODE) {
                 callback(Some(BusinessException(errCode, getErrorMsg(errCode))), None)
