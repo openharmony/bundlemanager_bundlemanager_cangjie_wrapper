@@ -168,14 +168,14 @@ struct CZStream {
         let nextInVp: CPointerHandle<Byte>
         let nextOutVp: CPointerHandle<Byte>
         if (let Some(v) <- strm.nextIn) {
-            nextInVp = acquireArrayRawData(v)
+            nextInVp = acquireArrayRawData(v.getRawData())
             nextIn = nextInVp.pointer
             hasNextIn = true
         } else {
             nextInVp = CPointerHandle<Byte>()
         }
         if (let Some(v) <- strm.nextOut) {
-            nextOutVp = acquireArrayRawData(v)
+            nextOutVp = acquireArrayRawData(v.getRawData())
             nextOut = nextOutVp.pointer
             hasNextOut = true
         } else {

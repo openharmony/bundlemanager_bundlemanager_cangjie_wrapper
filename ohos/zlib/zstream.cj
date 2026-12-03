@@ -17,6 +17,7 @@
 
 package ohos.zlib
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.labels.APILevel
 
 class ZStreamImpl {
@@ -235,7 +236,7 @@ public class ZStream {
     func checkValid(): Bool {
         if (let Some(len) <- zstreamImpl.availableIn_) {
             if (let Some(v) <- zstreamImpl.nextIn_) {
-                if (Int64(len) > v.size) {
+                if (Int64(len) > v.byteLength) {
                     return false
                 }
             } else {
@@ -244,7 +245,7 @@ public class ZStream {
         }
         if (let Some(len) <- zstreamImpl.availableOut_) {
             if (let Some(v) <- zstreamImpl.nextOut_) {
-                if (Int64(len) > v.size) {
+                if (Int64(len) > v.byteLength) {
                     return false
                 }
             } else {
