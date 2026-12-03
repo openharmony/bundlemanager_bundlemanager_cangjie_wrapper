@@ -17,11 +17,10 @@
 
 package ohos.zlib
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.{AsyncCallback, BusinessException, getUniversalErrorMsg}
 import ohos.ffi.SUCCESS_CODE
 import ohos.labels.APILevel
-
-public type ArrayBuffer = Array<Byte>
 
 class ZipOutputInfoImpl {
     var status_: ReturnStatus
@@ -158,21 +157,21 @@ public class Zip {
                 case Some(v) => v
                 case None => 0
             }
-            if (srcLen > source.size || srcLen < 0) {
+            if (srcLen > source.byteLength || srcLen < 0) {
                 invokeAsyncCallbackParamError(callback, "compress")
                 return
             }
             let trueSrcSize = if (srcLen == 0) {
-                source.size
+                source.byteLength
             } else {
                 srcLen
             }
             var errCode: Int32 = 0
-            let vpDest = unsafe { acquireArrayRawData(dest) }
-            let vpSource = unsafe { acquireArrayRawData(source) }
+            let vpDest = unsafe { acquireArrayRawData(dest.getRawData()) }
+            let vpSource = unsafe { acquireArrayRawData(source.getRawData()) }
             var param = ZipCompressParam()
             param.destBuf = vpDest.pointer
-            param.destBufLen = dest.size
+            param.destBufLen = dest.byteLength
             param.srcBuf = vpSource.pointer
             param.srcBufLen = trueSrcSize
             unsafe {
@@ -215,21 +214,21 @@ public class Zip {
                 case Some(v) => v
                 case None => 0
             }
-            if (srcLen > source.size || srcLen < 0) {
+            if (srcLen > source.byteLength || srcLen < 0) {
                 invokeAsyncCallbackParamError(callback, "compress2")
                 return
             }
             let trueSrcSize = if (srcLen == 0) {
-                source.size
+                source.byteLength
             } else {
                 srcLen
             }
             var errCode: Int32 = 0
-            let vpDest = unsafe { acquireArrayRawData(dest) }
-            let vpSource = unsafe { acquireArrayRawData(source) }
+            let vpDest = unsafe { acquireArrayRawData(dest.getRawData()) }
+            let vpSource = unsafe { acquireArrayRawData(source.getRawData()) }
             var param = ZipCompressParam()
             param.destBuf = vpDest.pointer
-            param.destBufLen = dest.size
+            param.destBufLen = dest.byteLength
             param.srcBuf = vpSource.pointer
             param.srcBufLen = trueSrcSize
             param.level = level.getValue()
@@ -295,21 +294,21 @@ public class Zip {
                 case Some(v) => v
                 case None => 0
             }
-            if (srcLen > source.size || srcLen < 0) {
+            if (srcLen > source.byteLength || srcLen < 0) {
                 invokeAsyncCallbackParamError(callback, "uncompress")
                 return
             }
             let trueSrcSize = if (srcLen == 0) {
-                source.size
+                source.byteLength
             } else {
                 srcLen
             }
             var errCode: Int32 = 0
-            let vpDest = unsafe { acquireArrayRawData(dest) }
-            let vpSource = unsafe { acquireArrayRawData(source) }
+            let vpDest = unsafe { acquireArrayRawData(dest.getRawData()) }
+            let vpSource = unsafe { acquireArrayRawData(source.getRawData()) }
             var param = ZipCompressParam()
             param.destBuf = vpDest.pointer
-            param.destBufLen = dest.size
+            param.destBufLen = dest.byteLength
             param.srcBuf = vpSource.pointer
             param.srcBufLen = trueSrcSize
             unsafe {

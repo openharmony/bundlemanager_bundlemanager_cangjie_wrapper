@@ -15,11 +15,10 @@
 
 package ohos.zlib
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.AsyncCallback
 import ohos.labels.{APILevel, Hide}
 import std.deriving.Derive
-
-type ArrayBuffer = Array<Byte>
 
 @Derive[ToString, Equatable]
 @!APILevel[
